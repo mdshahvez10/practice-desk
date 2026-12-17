@@ -1,0 +1,15 @@
+services:
+  desk:
+    build: .
+    ports:
+      - "127.0.0.1:8173:8000"
+    environment:
+      DESK_WORKERS: ${DESK_WORKERS:-2}
+      DESK_TIMEOUT: ${DESK_TIMEOUT:-300}
+      DESK_SECURE_COOKIE: ${DESK_SECURE_COOKIE:-0}
+    volumes:
+      - desk-data:/var/lib/desk
+    restart: unless-stopped
+    init: true
+volumes:
+  desk-data:
